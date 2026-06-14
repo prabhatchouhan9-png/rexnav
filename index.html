@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REXNAV — AI-Powered Digital Experiences</title>
+  <meta name="description" content="REXNAV is a premium AI-first digital studio. We build websites, SaaS platforms, e-commerce experiences, and AI-powered solutions for ambitious businesses." />
+  <meta name="keywords" content="AI, digital agency, web development, SaaS, e-commerce, AI solutions, REXNAV" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="REXNAV — AI-Powered Digital Experiences" />
+  <meta property="og:description" content="Premium AI-first digital studio building websites, SaaS, and intelligent solutions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rexnav.com" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader" class="loader">
+    <div class="loader__inner">
+      <div class="loader__logo">
+        <svg viewBox="0 0 200 50" class="loader__logo-svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#E5195E"/>
+              <stop offset="30%" style="stop-color:#E5195E"/>
+              <stop offset="31%" style="stop-color:#F8F8F8"/>
+              <stop offset="100%" style="stop-color:#F8F8F8"/>
+            </linearGradient>
+          </defs>
+          <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" 
+                font-family="Outfit" font-weight="900" font-size="42" fill="url(#logoGrad)" 
+                letter-spacing="2">REXNAV</text>
+        </svg>
+      </div>
+      <div class="loader__tagline">AI-POWERED DIGITAL EXPERIENCES</div>
+      <div class="loader__progress">
+        <div class="loader__progress-bar"></div>
+      </div>
+    </div>
+    <canvas id="loader-canvas" class="loader__canvas"></canvas>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor" class="cursor">
+    <div class="cursor__dot"></div>
+    <div class="cursor__circle"></div>
+  </div>
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- Navigation -->
+  <header id="navbar" class="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo" data-link>
+        <svg viewBox="0 0 160 40" class="nav__logo-svg">
+          <defs>
+            <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#E5195E"/>
+              <stop offset="28%" style="stop-color:#E5195E"/>
+              <stop offset="29%" style="stop-color:#000000"/>
+              <stop offset="100%" style="stop-color:#000000"/>
+            </linearGradient>
+          </defs>
+          <text x="0" y="50%" dominant-baseline="central"
+                font-family="Outfit" font-weight="900" font-size="32" fill="url(#navLogoGrad)"
+                letter-spacing="1">REXNAV</text>
+        </svg>
+      </a>
+      
+      <nav class="nav__menu">
+        <a href="/" class="nav__link active" data-link>Home</a>
+        <a href="/services" class="nav__link" data-link>Services</a>
+        <a href="/work" class="nav__link" data-link>Work</a>
+        <a href="/ai-solutions" class="nav__link" data-link>AI Solutions</a>
+        <a href="/about" class="nav__link" data-link>About</a>
+        <a href="/contact" class="nav__link" data-link>Contact</a>
+      </nav>
+
+      <a href="/contact" class="nav__cta magnetic-btn" data-link>
+        <span>Start Your Project</span>
+      </a>
+
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu__inner">
+      <a href="/" class="mobile-menu__link" data-link>Home</a>
+      <a href="/services" class="mobile-menu__link" data-link>Services</a>
+      <a href="/work" class="mobile-menu__link" data-link>Work</a>
+      <a href="/ai-solutions" class="mobile-menu__link" data-link>AI Solutions</a>
+      <a href="/about" class="mobile-menu__link" data-link>About</a>
+      <a href="/contact" class="mobile-menu__link" data-link>Contact</a>
+      <a href="/contact" class="mobile-menu__cta magnetic-btn" data-link>Start Your Project</a>
+    </div>
+  </div>
+
+  <!-- Page Transition Overlay -->
+  <div id="page-transition" class="page-transition">
+    <div class="page-transition__layer page-transition__layer--1"></div>
+    <div class="page-transition__layer page-transition__layer--2">
+      <span class="page-transition__label"></span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="app"></main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <svg viewBox="0 0 200 50" class="footer__logo-svg">
+            <defs>
+              <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#E5195E"/>
+                <stop offset="28%" style="stop-color:#E5195E"/>
+                <stop offset="29%" style="stop-color:#000000"/>
+                <stop offset="100%" style="stop-color:#000000"/>
+              </linearGradient>
+            </defs>
+            <text x="0" y="50%" dominant-baseline="central"
+                  font-family="Outfit" font-weight="900" font-size="38" fill="url(#footerLogoGrad)"
+                  letter-spacing="2">REXNAV</text>
+          </svg>
+          <p class="footer__desc">AI-powered digital solutions for modern businesses.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link magnetic-btn" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="footer__social-link magnetic-btn" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="#" class="footer__social-link magnetic-btn" aria-label="X / Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16h-4.267z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer__col">
+          <h4 class="footer__heading">Quick Links</h4>
+          <a href="/" class="footer__link" data-link>Home</a>
+          <a href="/services" class="footer__link" data-link>Services</a>
+          <a href="/work" class="footer__link" data-link>Work</a>
+          <a href="/about" class="footer__link" data-link>About</a>
+          <a href="/ai-solutions" class="footer__link" data-link>AI Solutions</a>
+        </div>
+        
+        <div class="footer__col">
+          <h4 class="footer__heading">Services</h4>
+          <a href="/services" class="footer__link" data-link>Website Development</a>
+          <a href="/services" class="footer__link" data-link>E-Commerce</a>
+          <a href="/services" class="footer__link" data-link>SaaS Development</a>
+          <a href="/ai-solutions" class="footer__link" data-link>AI Solutions</a>
+          <a href="/services" class="footer__link" data-link>Cloud & DevOps</a>
+        </div>
+        
+        <div class="footer__col">
+          <h4 class="footer__heading">Contact</h4>
+          <a href="mailto:hello@rexnav.com" class="footer__link">hello@rexnav.com</a>
+          <a href="/discovery" class="footer__link" data-link>Book a Call</a>
+          <p class="footer__text">India · Working Worldwide</p>
+        </div>
+      </div>
+      
+      <div class="footer__bottom">
+        <div class="footer__line"></div>
+        <div class="footer__bottom-inner">
+          <p class="footer__copy">&copy; 2024 RexNav. All rights reserved.</p>
+          <div class="footer__bottom-links">
+            <a href="#" class="footer__link">Privacy Policy</a>
+            <a href="#" class="footer__link">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <canvas id="footer-particles" class="footer__canvas"></canvas>
+  </footer>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

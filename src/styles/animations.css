@@ -1,0 +1,239 @@
+/* ═══════════════════════════════════════════════
+   REXNAV — Animations & Keyframes
+   ═══════════════════════════════════════════════ */
+
+/* ─── Reveal Animations (GSAP-driven, CSS states) ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.reveal--up {
+  opacity: 0;
+  transform: translateY(80px);
+}
+
+.reveal--left {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+.reveal--right {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+.reveal--scale {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.reveal--fade {
+  opacity: 0;
+}
+
+/* ─── KOTA-Style Text Reveal (word by word / char by char) ─── */
+.reveal-text,
+.reveal-heading {
+  overflow: hidden;
+}
+
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.char-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ─── Image Clip Reveal ─── */
+.reveal-image {
+  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+  will-change: clip-path;
+}
+
+/* ─── Section Divider ─── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-hover), transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Text mask for split text reveals */
+.text-mask {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.text-mask__inner {
+  display: inline-block;
+  transform: translateY(110%);
+}
+
+/* ─── Floating Animations ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(1deg); }
+  66% { transform: translateY(-8px) rotate(-1deg); }
+}
+
+@keyframes floatDelayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ─── Pulse ─── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(229, 25, 94, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(229, 25, 94, 0.4), 0 0 80px rgba(229, 25, 94, 0.1);
+  }
+}
+
+/* ─── Gradient Animations ─── */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(229, 25, 94, 0.2);
+  }
+  50% {
+    border-color: rgba(229, 25, 94, 0.5);
+  }
+}
+
+/* ─── Rotate ─── */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Scale ─── */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── Shimmer ─── */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ─── Line Draw ─── */
+@keyframes lineDraw {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes lineDrawVertical {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+/* ─── Dash ─── */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ─── Glow Throb ─── */
+.glow-accent {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* ─── Gradient Text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent), #FF6B9D, var(--color-accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* ─── Animated Border ─── */
+.animated-border {
+  position: relative;
+}
+
+.animated-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    var(--angle, 0deg),
+    transparent 30%,
+    var(--color-accent) 50%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBorder 4s linear infinite;
+}
+
+@keyframes rotateBorder {
+  to { --angle: 360deg; }
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ─── Stagger Delay Utility ─── */
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.1s; }
+.stagger-3 { transition-delay: 0.15s; }
+.stagger-4 { transition-delay: 0.2s; }
+.stagger-5 { transition-delay: 0.25s; }
+.stagger-6 { transition-delay: 0.3s; }
